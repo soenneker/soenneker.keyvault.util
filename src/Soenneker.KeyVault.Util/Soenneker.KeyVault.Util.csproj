@@ -58,6 +58,6 @@
         <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.269" />
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.920" />
         <PackageReference Include="Soenneker.Extensions.Enumerable" Version="11.0.708" />
-        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.831" />
+        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.832" />
     </ItemGroup>
 </Project>
