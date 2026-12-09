@@ -55,9 +55,9 @@
         <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" Version="1.5.2" />
         <PackageReference Include="Azure.Security.KeyVault.Certificates" Version="4.10.0" />
         <PackageReference Include="Serilog" Version="4.4.2" />
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.271" />
-        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.922" />
-        <PackageReference Include="Soenneker.Extensions.Enumerable" Version="11.0.713" />
-        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.841" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.272" />
+        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.923" />
+        <PackageReference Include="Soenneker.Extensions.Enumerable" Version="11.0.714" />
+        <PackageReference Include="Soenneker.Extensions.String" Version="11.0.842" />
     </ItemGroup>
 </Project>
