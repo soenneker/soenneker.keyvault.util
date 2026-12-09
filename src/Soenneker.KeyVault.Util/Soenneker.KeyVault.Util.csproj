@@ -57,7 +57,7 @@
         <PackageReference Include="Serilog" Version="4.4.2" />
         <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.271" />
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.922" />
-        <PackageReference Include="Soenneker.Extensions.Enumerable" Version="11.0.710" />
+        <PackageReference Include="Soenneker.Extensions.Enumerable" Version="11.0.712" />
         <PackageReference Include="Soenneker.Extensions.String" Version="11.0.837" />
     </ItemGroup>
 </Project>
