@@ -26,7 +26,8 @@ public sealed class KeyVaultUtil : IKeyVaultUtil
     private readonly string? _tenantId;
     private readonly string? _clientId;
     private readonly string? _clientSecret;
-    private readonly Uri? _keyVaultUri;
+    private readonly Uri _keyVaultUri;
+    private CertificateClient? _certificateClient;
 
     private readonly Lazy<ClientSecretCredential> _clientSecretCredential;
     /// <summary>
@@ -67,7 +68,7 @@ public sealed class KeyVaultUtil : IKeyVaultUtil
 
     private ClientSecretCredential CreateCredential() => new(_tenantId!, _clientId!, _clientSecret!);
 
-    private SecretClient CreateSecretClient() => new(_keyVaultUri!, _clientSecretCredential.Value, _secretClientOptions);
+    private SecretClient CreateSecretClient() => new(_keyVaultUri, _clientSecretCredential.Value, _secretClientOptions);
 
     private static SecretClientOptions CreateSecretClientOptions()
     {
@@ -163,7 +164,7 @@ public sealed class KeyVaultUtil : IKeyVaultUtil
             Password = password
         };
 
-        var certificateClient = new CertificateClient(new Uri(keyVaultUri, UriKind.Absolute), _clientSecretCredential.Value);
+        CertificateClient certificateClient = GetCertificateClient(keyVaultUri);
         KeyVaultCertificateWithPolicy certificatePolicy = (await certificateClient.ImportCertificateAsync(importOptions, cancellationToken)
                                                                                    .NoSync()).Value;
 
@@ -171,5 +172,19 @@ public sealed class KeyVaultUtil : IKeyVaultUtil
             Log.Debug("Finished uploading certificate to key vault");
 
         return certificatePolicy;
+    }
+
+    private CertificateClient GetCertificateClient(string keyVaultUri)
+    {
+        // Only retain the configured vault. Other destinations may vary per import.
+        if (!string.Equals(keyVaultUri, _keyVaultUri.OriginalString, StringComparison.Ordinal))
+            return new CertificateClient(new Uri(keyVaultUri, UriKind.Absolute), _clientSecretCredential.Value);
+
+        CertificateClient? cached = Volatile.Read(ref _certificateClient);
+        if (cached is not null)
+            return cached;
+
+        var client = new CertificateClient(_keyVaultUri, _clientSecretCredential.Value);
+        return Interlocked.CompareExchange(ref _certificateClient, client, null) ?? client;
     }
 }
